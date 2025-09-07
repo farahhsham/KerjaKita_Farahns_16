@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Akun</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background: #f0f4f9;
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .container {
+      display: flex;
+      gap: 20px;
+      max-width: 1000px;
+      width: 100%;
+    }
+    .card {
+      flex: 1;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: slideUp 0.6s ease-in-out;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+      color: #0066cc;
+      border-left: 5px solid #0066cc;
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+    .profile-pic {
+      text-align: center;
+      margin: 15px 0;
+    }
+    .profile-pic img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      object-fit: cover;
+    }
+    .file-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .custom-file-label {
+      background: #0066cc;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 3px 8px rgba(0,102,204,0.3);
+    }
+    .custom-file-label:hover {
+      background: #004a99;
+      transform: scale(1.05);
+    }
+    .remove-btn {
+      font-size: 13px;
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 3px 8px rgba(255,0,0,0.3);
+    }
+    .remove-btn:hover {
+      background: #cc0000;
+      transform: scale(1.05);
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      height: 40px;
+      padding: 8px 12px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border 0.3s, box-shadow 0.3s;
+      box-sizing: border-box;
+    }
+    input:focus {
+      border: 1px solid #0066cc;
+      box-shadow: 0 0 5px rgba(0,102,204,0.3);
+    }
+    .password-field {
+      position: relative;
+    }
+    .password-field input {
+      padding-right: 35px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 16px;
+      color: #666;
+      transition: color 0.3s;
+    }
+    .toggle-password:hover {
+      color: #0066cc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #0066cc;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0,102,204,0.3);
+    }
+    button:hover {
+      background: #004a99;
+      transform: scale(1.05);
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    /* baru untuk save changes */
+    .center-btn {
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Pengeditan Akun -->
+    <div class="card">
+      <h2>Pengeditan Akun</h2>
+      <div class="profile-pic">
+        <img id="editPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User">
+        <div class="file-actions">
+          <label for="editPhoto" class="custom-file-label">Pilih Foto</label>
+          <input type="file" id="editPhoto" accept="image/*">
+          <button type="button" id="removePhoto" class="remove-btn">Hapus Foto</button>
+        </div>
+      </div>
+      <form id="editForm">
+        <label>Nama</label>
+        <input type="text" id="editName">
+        <label>Email</label>
+        <input type="email" id="editEmail">
+        <label>Password</label>
+        <div class="password-field">
+          <input type="password" id="editPassword">
+          <span class="toggle-password" data-target="editPassword">👁️</span>
+        </div>
+        <label>Address</label>
+        <input type="text" id="editAddress" placeholder="Silahkan isi data diri Anda!">
+        <label>Phone Number</label>
+        <input type="text" id="editPhone" placeholder="Silahkan isi data diri Anda!">
+        <!-- tombol save changes ditengah -->
+        <div class="center-btn">
+          <button type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Informasi Akun -->
+    <div class="card">
+      <h2>Informasi Akun</h2>
+      <div class="profile-pic">
+        <img id="infoPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User">
+      </div>
+      <form id="infoForm">
+        <label>Nama</label>
+        <input type="text" id="infoName" disabled>
+        <label>Email</label>
+        <input type="email" id="infoEmail" disabled>
+        <label>Password</label>
+        <div class="password-field">
+          <input type="password" id="infoPassword" disabled>
+          <span class="toggle-password" data-target="infoPassword">👁️</span>
+        </div>
+        <label>Address</label>
+        <input type="text" id="infoAddress" disabled>
+        <label>Phone Number</label>
+        <input type="text" id="infoPhone" disabled>
+        <div class="btn-group">
+          <button type="button" id="editBtn">Edit Changes</button>
+          <button type="submit">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const defaultPhoto = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+
+    function loadData() {
+      const name = localStorage.getItem("userName") || "";
+      const email = localStorage.getItem("userEmail") || "";
+      const password = localStorage.getItem("userPassword") || "";
+
+      // alamat, phone, foto profil selalu kosong/default
+      document.getElementById("editName").value = name;
+      document.getElementById("editEmail").value = email;
+      document.getElementById("editPassword").value = password;
+      document.getElementById("editAddress").value = "";
+      document.getElementById("editPhone").value = "";
+
+      document.getElementById("infoName").value = name;
+      document.getElementById("infoEmail").value = email;
+      document.getElementById("infoPassword").value = password;
+      document.getElementById("infoAddress").value = "";
+      document.getElementById("infoPhone").value = "";
+
+      document.getElementById("editPreview").src = defaultPhoto;
+      document.getElementById("infoPreview").src = defaultPhoto;
+
+      alert("Silahkan isi data diri Anda!");
+    }
+
+    document.getElementById("editPhoto").addEventListener("change", function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("editPreview").src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("removePhoto").addEventListener("click", function() {
+      document.getElementById("editPreview").src = defaultPhoto;
+      document.getElementById("infoPreview").src = defaultPhoto;
+      alert("Foto profil berhasil dihapus!");
+    });
+
+    document.getElementById("editForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("infoName").value = document.getElementById("editName").value;
+      document.getElementById("infoEmail").value = document.getElementById("editEmail").value;
+      document.getElementById("infoPassword").value = document.getElementById("editPassword").value;
+      document.getElementById("infoAddress").value = document.getElementById("editAddress").value;
+      document.getElementById("infoPhone").value = document.getElementById("editPhone").value;
+
+      const file = document.getElementById("editPhoto").files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("infoPreview").src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+      alert("Data berhasil diperbarui di Informasi Akun!");
+    });
+
+    document.getElementById("editBtn").addEventListener("click", function() {
+      document.querySelectorAll("#infoForm input").forEach(input => input.value = "");
+      document.getElementById("infoPreview").src = defaultPhoto;
+      alert("Silakan edit data Profile Anda di sebelah kiri (Pengeditan Akun)!");
+    });
+
+    document.getElementById("infoForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Perubahan Profile disimpan!");
+      window.location.href = "index.html";
+    });
+
+    document.querySelectorAll(".toggle-password").forEach(btn => {
+      btn.addEventListener("click", function() {
+        const targetId = this.getAttribute("data-target");
+        const input = document.getElementById(targetId);
+        if (input.type === "password") {
+          input.type = "text";
+          this.textContent = "🙈";
+        } else {
+          input.type = "password";
+          this.textContent = "👁️";
+        }
+      });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
